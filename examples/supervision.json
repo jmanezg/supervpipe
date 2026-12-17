@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "namespace": "ejemplo-erp",
+  "observed_at": "2026-12-17T12:00:00Z",
+  "history_since": "2026-12-17T00:00:00Z",
+  "pipelines": [
+    {
+      "id": "pedidos",
+      "owner": "ventas",
+      "description": "Replica pedidos confirmados hacia el almacén",
+      "tags": ["batch"],
+      "runs": [
+        {"id": "turno-10", "state": "success", "start": "2026-12-17T10:00:20Z", "end": "2026-12-17T10:03:00Z"}
+      ],
+      "expected_runs": [
+        {"id": "turno-10", "deadline": "2026-12-17T10:05:00Z"},
+        {"id": "turno-11", "deadline": "2026-12-17T11:05:00Z"}
+      ],
+      "delivery": {
+        "start": "2026-12-17T09:00:00Z",
+        "end": "2026-12-17T10:00:00Z",
+        "closed": true,
+        "expected_unique": 1000,
+        "matched_unique": 983
+      }
+    },
+    {
+      "id": "notificaciones",
+      "owner": "plataforma",
+      "tags": ["streaming"],
+      "runs": [
+        {"id": "consumer-1", "state": "running", "start": "2026-12-17T01:00:00Z"}
+      ],
+      "packages": [
+        {"name": "cliente-demo", "version": "1.1", "outdated": true, "advisories": []},
+        {"name": "lector-demo", "version": "2.4", "outdated": false, "advisories": ["DEMO-001"]}
+      ]
+    }
+  ]
+}

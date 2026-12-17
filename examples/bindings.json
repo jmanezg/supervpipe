@@ -1,0 +1,5 @@
+{
+  "ventas_diarias": {
+    "consolidar": "code/consolidar.py"
+  }
+}
