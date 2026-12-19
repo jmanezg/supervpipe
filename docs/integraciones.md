@@ -46,9 +46,13 @@ La conciliación supone que el integrador conoce la correspondencia de claves y 
 ## Cómo leer el informe
 
 - **OK** indica que el control evaluado pasó dentro de la evidencia suministrada.
-- **ALERTA** indica un hallazgo concreto. Se muestra el pipeline, el responsable si se conoce y el motivo.
-- **PEND.** indica una operación en curso o un plazo abierto.
-- **?** indica información insuficiente. La vista JSON detalla el motivo para cada control.
+- **▲ Alerta** indica un hallazgo concreto. Se muestra el pipeline, el responsable si se conoce y el motivo.
+- **En curso** indica una ejecución activa al momento de la captura. **En espera** indica un plazo o una ventana abiertos.
+- **—** indica información insuficiente. En terminales angostas se omiten esos controles. La vista JSON detalla el motivo para cada control.
+
+Los pipelines con alertas aparecen primero. El detalle agrupa los hallazgos por pipeline y muestra su responsable. Usá `health --alerts-only` para ver únicamente los pipelines afectados. El filtro funciona junto con `--source` y `--json`. El resumen refleja la selección.
+
+Los comandos `health` y `list` ajustan el formato al ancho de la terminal. Para verlos sin color, agregá `--no-color` al comando o definí la variable de entorno `NO_COLOR`. Al redirigir la salida, los colores se desactivan automáticamente.
 
 No se asigna una puntuación global. Una ejecución exitosa puede coexistir con un turno ausente. Un aviso de seguridad puede corresponder a una dependencia que el equipo mantiene al día. Los avisos y bibliotecas del ejemplo son ficticios.
 

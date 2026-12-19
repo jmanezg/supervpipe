@@ -1,6 +1,8 @@
 """Evaluaciones comunes para la última captura de cada fuente."""
 from datetime import datetime
 
+from .terminal import render_health as render
+
 
 def execution(row):
     stats = row["stats"]
@@ -74,7 +76,6 @@ CHECKS = {
     "versions": lambda row: packages(row, "outdated"),
     "security": lambda row: packages(row, "advisories"),
 }
-LABELS = {"ok": "OK", "issue": "ALERTA", "unknown": "?", "pending": "PEND."}
 
 
 def assess(row):
@@ -84,23 +85,3 @@ def assess(row):
         checks[key] = dict(status=status, detail=detail)
     return dict(source=row["source"], pipeline=row["id"], owner=row["owner"],
                 as_of=row["observation"]["as_of"], checks=checks)
-
-
-def render(reports):
-    if not reports:
-        return "Sin pipelines para evaluar."
-    lines = ["SuperVPipe · Última captura por fuente · ? sin evidencia · PEND. en curso"]
-    for source, at in sorted({(r["source"], r["as_of"]) for r in reports}):
-        lines.append(f"{source} · {at}")
-    table = [["PIPELINE", "CORRIDA", "HORARIO", "ENTREGA", "VERSIONES", "SEGURIDAD"]]
-    issues = []
-    for r in reports:
-        name = f'{r["source"]}/{r["pipeline"]}'
-        checks = r["checks"]
-        table.append([name] + [LABELS[c["status"]] for c in checks.values()])
-        for c in checks.values():
-            if c["status"] == "issue":
-                issues.append(f'  {name} · {r["owner"] or "sin responsable"} · {c["detail"]}')
-    widths = [max(map(len, col)) for col in zip(*table)]
-    lines.extend("  ".join(value.ljust(width) for value, width in zip(row, widths)).rstrip() for row in table)
-    return "\n".join(lines + issues)

@@ -33,6 +33,7 @@ Con Python 3.11 o superior, desde esta carpeta. La demo usa datos sintéticos, u
 python3 -m supervpipe --db .inventory/demo.db demo
 python3 -m supervpipe --db .inventory/demo.db sync erp --adapter custom --path examples/supervision.json
 python3 -m supervpipe --db .inventory/demo.db health
+python3 -m supervpipe --db .inventory/demo.db health --alerts-only
 python3 -m supervpipe --db .inventory/demo.db health --source erp --json
 python3 -m supervpipe --db .inventory/demo.db explain demo ventas_diarias
 ```
